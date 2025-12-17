@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import BackButton from "@/components/atoms/back-button";
-import PajamasHamburger from "@/components/icons/pajamas-hamburger";
+import LineMdHome from "@/components/icons/home";
 import { useMutation } from "@tanstack/react-query";
 import { usersTokenCreateMutation } from "@/services/openapi-ts/@tanstack/react-query.gen";
 import { setAuthTokens } from "@/lib/utils/tokens";
@@ -26,10 +26,10 @@ export default function Page() {
 
 	return (
 		<>
-			<div className="flex bg-gray-200 w-full justify-center fixed h-full">
-				<div className="bg-blue-900 h-[50%] flex justify-between p-10 w-full">
+			<div className="flex bg-gray-200 w-full justify-center fixed h-screen scroll-auto">
+				<div className="bg-blue-900 lg:px-50 h-[50%] flex justify-between p-10 w-full">
 					<Link href={"/"}>
-						<PajamasHamburger color="#fff" size={40} />
+						<LineMdHome color="#fff" size={40} />
 					</Link>
 
 					<div className="mr-5">

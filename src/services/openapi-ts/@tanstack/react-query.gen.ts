@@ -3,8 +3,8 @@
 import { type DefaultError, queryOptions, type UseMutationOptions } from '@tanstack/react-query';
 
 import { client } from '../client.gen';
-import { apiSchemaRetrieve, apiV1TracksCreateCreate, apiV1TracksDestroy, apiV1TracksList, apiV1TracksPartialUpdate, apiV1TracksRetrieve, apiV1TracksTasksCreateCreate, apiV1TracksTasksDestroy, apiV1TracksTasksList, apiV1TracksTasksPartialUpdate, apiV1TracksTasksRetrieve, apiV1TracksTasksUpdate, apiV1TracksUpdate, type Options, usersCurrentUserDestroy, usersCurrentUserPartialUpdate, usersCurrentUserRetrieve, usersCurrentUserUpdate, usersRegisterCreate, usersTokenCreate, usersTokenRefreshCreate } from '../sdk.gen';
-import type { ApiSchemaRetrieveData, ApiSchemaRetrieveResponse, ApiV1TracksCreateCreateData, ApiV1TracksCreateCreateResponse, ApiV1TracksDestroyData, ApiV1TracksDestroyResponse, ApiV1TracksListData, ApiV1TracksListResponse, ApiV1TracksPartialUpdateData, ApiV1TracksPartialUpdateResponse, ApiV1TracksRetrieveData, ApiV1TracksRetrieveResponse, ApiV1TracksTasksCreateCreateData, ApiV1TracksTasksCreateCreateResponse, ApiV1TracksTasksDestroyData, ApiV1TracksTasksDestroyResponse, ApiV1TracksTasksListData, ApiV1TracksTasksListResponse, ApiV1TracksTasksPartialUpdateData, ApiV1TracksTasksPartialUpdateResponse, ApiV1TracksTasksRetrieveData, ApiV1TracksTasksRetrieveResponse, ApiV1TracksTasksUpdateData, ApiV1TracksTasksUpdateResponse, ApiV1TracksUpdateData, ApiV1TracksUpdateResponse, UsersCurrentUserDestroyData, UsersCurrentUserDestroyResponse, UsersCurrentUserPartialUpdateData, UsersCurrentUserPartialUpdateResponse, UsersCurrentUserRetrieveData, UsersCurrentUserRetrieveResponse, UsersCurrentUserUpdateData, UsersCurrentUserUpdateResponse, UsersRegisterCreateData, UsersRegisterCreateResponse, UsersTokenCreateData, UsersTokenCreateResponse, UsersTokenRefreshCreateData, UsersTokenRefreshCreateResponse } from '../types.gen';
+import { apiSchemaRetrieve, apiV1TracksCreate, apiV1TracksDestroy, apiV1TracksList, apiV1TracksPartialUpdate, apiV1TracksRetrieve, apiV1TracksTasksCreate, apiV1TracksTasksDestroy, apiV1TracksTasksList, apiV1TracksTasksPartialUpdate, apiV1TracksTasksRetrieve, apiV1TracksTasksUpdate, apiV1TracksUpdate, type Options, usersCurrentUserDestroy, usersCurrentUserPartialUpdate, usersCurrentUserRetrieve, usersCurrentUserUpdate, usersRegisterCreate, usersTokenCreate, usersTokenRefreshCreate } from '../sdk.gen';
+import type { ApiSchemaRetrieveData, ApiSchemaRetrieveResponse, ApiV1TracksCreateData, ApiV1TracksCreateResponse, ApiV1TracksDestroyData, ApiV1TracksDestroyResponse, ApiV1TracksListData, ApiV1TracksListResponse, ApiV1TracksPartialUpdateData, ApiV1TracksPartialUpdateResponse, ApiV1TracksRetrieveData, ApiV1TracksRetrieveResponse, ApiV1TracksTasksCreateData, ApiV1TracksTasksCreateResponse, ApiV1TracksTasksDestroyData, ApiV1TracksTasksDestroyResponse, ApiV1TracksTasksListData, ApiV1TracksTasksListResponse, ApiV1TracksTasksPartialUpdateData, ApiV1TracksTasksPartialUpdateResponse, ApiV1TracksTasksRetrieveData, ApiV1TracksTasksRetrieveResponse, ApiV1TracksTasksUpdateData, ApiV1TracksTasksUpdateResponse, ApiV1TracksUpdateData, ApiV1TracksUpdateResponse, UsersCurrentUserDestroyData, UsersCurrentUserDestroyResponse, UsersCurrentUserPartialUpdateData, UsersCurrentUserPartialUpdateResponse, UsersCurrentUserRetrieveData, UsersCurrentUserRetrieveResponse, UsersCurrentUserUpdateData, UsersCurrentUserUpdateResponse, UsersRegisterCreateData, UsersRegisterCreateResponse, UsersTokenCreateData, UsersTokenCreateResponse, UsersTokenRefreshCreateData, UsersTokenRefreshCreateResponse } from '../types.gen';
 
 export type QueryKey<TOptions extends Options> = [
     Pick<TOptions, 'baseUrl' | 'body' | 'headers' | 'path' | 'query'> & {
@@ -74,6 +74,20 @@ export const apiV1TracksListOptions = (options?: Options<ApiV1TracksListData>) =
     },
     queryKey: apiV1TracksListQueryKey(options)
 });
+
+export const apiV1TracksCreateMutation = (options?: Partial<Options<ApiV1TracksCreateData>>): UseMutationOptions<ApiV1TracksCreateResponse, DefaultError, Options<ApiV1TracksCreateData>> => {
+    const mutationOptions: UseMutationOptions<ApiV1TracksCreateResponse, DefaultError, Options<ApiV1TracksCreateData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await apiV1TracksCreate({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
 
 export const apiV1TracksDestroyMutation = (options?: Partial<Options<ApiV1TracksDestroyData>>): UseMutationOptions<ApiV1TracksDestroyResponse, DefaultError, Options<ApiV1TracksDestroyData>> => {
     const mutationOptions: UseMutationOptions<ApiV1TracksDestroyResponse, DefaultError, Options<ApiV1TracksDestroyData>> = {
@@ -147,6 +161,20 @@ export const apiV1TracksTasksListOptions = (options: Options<ApiV1TracksTasksLis
     queryKey: apiV1TracksTasksListQueryKey(options)
 });
 
+export const apiV1TracksTasksCreateMutation = (options?: Partial<Options<ApiV1TracksTasksCreateData>>): UseMutationOptions<ApiV1TracksTasksCreateResponse, DefaultError, Options<ApiV1TracksTasksCreateData>> => {
+    const mutationOptions: UseMutationOptions<ApiV1TracksTasksCreateResponse, DefaultError, Options<ApiV1TracksTasksCreateData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await apiV1TracksTasksCreate({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
 export const apiV1TracksTasksDestroyMutation = (options?: Partial<Options<ApiV1TracksTasksDestroyData>>): UseMutationOptions<ApiV1TracksTasksDestroyResponse, DefaultError, Options<ApiV1TracksTasksDestroyData>> => {
     const mutationOptions: UseMutationOptions<ApiV1TracksTasksDestroyResponse, DefaultError, Options<ApiV1TracksTasksDestroyData>> = {
         mutationFn: async (fnOptions) => {
@@ -194,34 +222,6 @@ export const apiV1TracksTasksUpdateMutation = (options?: Partial<Options<ApiV1Tr
     const mutationOptions: UseMutationOptions<ApiV1TracksTasksUpdateResponse, DefaultError, Options<ApiV1TracksTasksUpdateData>> = {
         mutationFn: async (fnOptions) => {
             const { data } = await apiV1TracksTasksUpdate({
-                ...options,
-                ...fnOptions,
-                throwOnError: true
-            });
-            return data;
-        }
-    };
-    return mutationOptions;
-};
-
-export const apiV1TracksTasksCreateCreateMutation = (options?: Partial<Options<ApiV1TracksTasksCreateCreateData>>): UseMutationOptions<ApiV1TracksTasksCreateCreateResponse, DefaultError, Options<ApiV1TracksTasksCreateCreateData>> => {
-    const mutationOptions: UseMutationOptions<ApiV1TracksTasksCreateCreateResponse, DefaultError, Options<ApiV1TracksTasksCreateCreateData>> = {
-        mutationFn: async (fnOptions) => {
-            const { data } = await apiV1TracksTasksCreateCreate({
-                ...options,
-                ...fnOptions,
-                throwOnError: true
-            });
-            return data;
-        }
-    };
-    return mutationOptions;
-};
-
-export const apiV1TracksCreateCreateMutation = (options?: Partial<Options<ApiV1TracksCreateCreateData>>): UseMutationOptions<ApiV1TracksCreateCreateResponse, DefaultError, Options<ApiV1TracksCreateCreateData>> => {
-    const mutationOptions: UseMutationOptions<ApiV1TracksCreateCreateResponse, DefaultError, Options<ApiV1TracksCreateCreateData>> = {
-        mutationFn: async (fnOptions) => {
-            const { data } = await apiV1TracksCreateCreate({
                 ...options,
                 ...fnOptions,
                 throwOnError: true

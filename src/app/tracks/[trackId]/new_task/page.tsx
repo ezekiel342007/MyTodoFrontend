@@ -13,7 +13,7 @@ import LetsIconsDateTodayDuotoneLine from "@/components/icons/lets-icon-date-tod
 import CarbonCheckbox from "@/components/icons/carbon-checkbox";
 import { FamiconsCheckboxOutline } from "@/components/icons/famicons-checkbox-outline";
 import { useMutation } from "@tanstack/react-query";
-import { apiV1TracksTasksCreateCreateMutation } from "@/services/openapi-ts/@tanstack/react-query.gen";
+import { apiV1TracksTasksCreateMutation } from "@/services/openapi-ts/@tanstack/react-query.gen";
 import { handleErorr, useAuthHeaders } from "@/lib/hooks/use-auth-token";
 import { useParams, useRouter } from "next/navigation";
 
@@ -31,7 +31,7 @@ export default function Page() {
 
 	const authHeaders = useAuthHeaders();
 	const newTaskMutation = useMutation({
-		...apiV1TracksTasksCreateCreateMutation({
+		...apiV1TracksTasksCreateMutation({
 			headers: authHeaders,
 		}),
 		onError: handleErorr,
@@ -55,18 +55,19 @@ export default function Page() {
 				category: category,
 			},
 
-			path: { id: trackId as string },
+			path: { track_pk: trackId as string },
 		});
-		if (newTaskMutation.isSuccess) {
-			const router = useRouter();
-			router.back();
-		}
 	};
+
+	if (newTaskMutation.isSuccess) {
+		const router = useRouter();
+		router.back();
+	}
 
 	return (
 		<form onSubmit={handleSubmit} className="bg-gray-200 h-screen">
 			<div>
-				<div className="bg-blue-900 flex flex-col gap-6 pt-10 h-60 text-gray-100 rounded-br-[170px] p-4 max-w-full">
+				<div className="bg-blue-900 flex flex-col gap-6 pt-10 h-60 lg:px-50 text-gray-100 rounded-br-[170px] p-4 max-w-full">
 					<div className="flex justify-between">
 						<div className="flex gap-3 flex-row">
 							<IxUserProfile color="#fff" size={40} />
@@ -86,7 +87,7 @@ export default function Page() {
 					</div>
 				</div>
 			</div>
-			<div className="p-4 pt-10 text-sm text-gray-600 bg flex flex-col gap-6">
+			<div className="p-4 pt-10 text-sm text-gray-600 bg flex flex-col lg:px-50 gap-6">
 				<textarea
 					className="bg-white h-40 rounded-2xl p-2"
 					placeholder="Add a description..."

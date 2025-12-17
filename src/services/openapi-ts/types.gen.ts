@@ -17,6 +17,7 @@ export type CreateTask = {
     date?: string;
     category?: CategoryEnum;
     important?: boolean;
+    done?: boolean;
 };
 
 export type CreateTrack = {
@@ -39,36 +40,25 @@ export type CustomUser = {
     password: string;
 };
 
-export type PatchedCustomUser = {
-    readonly id?: number;
-    email?: string;
-    password?: string;
-};
-
-export type PatchedTask = {
+export type PatchedCreateTask = {
     readonly id?: string;
     title?: string;
     date?: string;
     category?: CategoryEnum;
     important?: boolean;
     done?: boolean;
-    track?: string;
 };
 
-export type PatchedTrack = {
+export type PatchedCreateTrack = {
     readonly id?: string;
     name?: string;
-    owner?: number;
+    owner?: CustomUser;
 };
 
-export type Task = {
-    readonly id: string;
-    title: string;
-    date?: string;
-    category?: CategoryEnum;
-    important?: boolean;
-    done?: boolean;
-    track: string;
+export type PatchedCustomUser = {
+    readonly id?: number;
+    email?: string;
+    password?: string;
 };
 
 export type TokenObtainPair = {
@@ -83,17 +73,12 @@ export type TokenRefresh = {
     refresh: string;
 };
 
-export type Track = {
-    readonly id: string;
-    name: string;
-    owner: number;
-};
-
 export type CreateTaskWritable = {
     title: string;
     date?: string;
     category?: CategoryEnum;
     important?: boolean;
+    done?: boolean;
 };
 
 export type CreateTrackWritable = {
@@ -114,37 +99,21 @@ export type CustomUserWritable = {
     password: string;
 };
 
-export type PatchedCustomUserWritable = {
-    email?: string;
-    password?: string;
-};
-
-export type PatchedTaskWritable = {
+export type PatchedCreateTaskWritable = {
     title?: string;
     date?: string;
     category?: CategoryEnum;
     important?: boolean;
     done?: boolean;
-    track?: string;
 };
 
-export type PatchedTrackWritable = {
+export type PatchedCreateTrackWritable = {
     name?: string;
-    owner?: number;
 };
 
-export type TaskWritable = {
-    title: string;
-    date?: string;
-    category?: CategoryEnum;
-    important?: boolean;
-    done?: boolean;
-    track: string;
-};
-
-export type TrackWritable = {
-    name: string;
-    owner: number;
+export type PatchedCustomUserWritable = {
+    email?: string;
+    password?: string;
 };
 
 export type ApiSchemaRetrieveData = {
@@ -173,14 +142,30 @@ export type ApiV1TracksListData = {
 };
 
 export type ApiV1TracksListResponses = {
-    200: Array<Track>;
+    200: Array<CreateTrack>;
 };
 
 export type ApiV1TracksListResponse = ApiV1TracksListResponses[keyof ApiV1TracksListResponses];
 
+export type ApiV1TracksCreateData = {
+    body: CreateTrackWritable;
+    path?: never;
+    query?: never;
+    url: '/api/v1/tracks/';
+};
+
+export type ApiV1TracksCreateResponses = {
+    201: CreateTrack;
+};
+
+export type ApiV1TracksCreateResponse = ApiV1TracksCreateResponses[keyof ApiV1TracksCreateResponses];
+
 export type ApiV1TracksDestroyData = {
     body?: never;
     path: {
+        /**
+         * A UUID string identifying this track model.
+         */
         id: string;
     };
     query?: never;
@@ -199,6 +184,9 @@ export type ApiV1TracksDestroyResponse = ApiV1TracksDestroyResponses[keyof ApiV1
 export type ApiV1TracksRetrieveData = {
     body?: never;
     path: {
+        /**
+         * A UUID string identifying this track model.
+         */
         id: string;
     };
     query?: never;
@@ -206,14 +194,17 @@ export type ApiV1TracksRetrieveData = {
 };
 
 export type ApiV1TracksRetrieveResponses = {
-    200: Track;
+    200: CreateTrack;
 };
 
 export type ApiV1TracksRetrieveResponse = ApiV1TracksRetrieveResponses[keyof ApiV1TracksRetrieveResponses];
 
 export type ApiV1TracksPartialUpdateData = {
-    body?: PatchedTrackWritable;
+    body?: PatchedCreateTrackWritable;
     path: {
+        /**
+         * A UUID string identifying this track model.
+         */
         id: string;
     };
     query?: never;
@@ -221,14 +212,17 @@ export type ApiV1TracksPartialUpdateData = {
 };
 
 export type ApiV1TracksPartialUpdateResponses = {
-    200: Track;
+    200: CreateTrack;
 };
 
 export type ApiV1TracksPartialUpdateResponse = ApiV1TracksPartialUpdateResponses[keyof ApiV1TracksPartialUpdateResponses];
 
 export type ApiV1TracksUpdateData = {
-    body: TrackWritable;
+    body: CreateTrackWritable;
     path: {
+        /**
+         * A UUID string identifying this track model.
+         */
         id: string;
     };
     query?: never;
@@ -236,7 +230,7 @@ export type ApiV1TracksUpdateData = {
 };
 
 export type ApiV1TracksUpdateResponses = {
-    200: Track;
+    200: CreateTrack;
 };
 
 export type ApiV1TracksUpdateResponse = ApiV1TracksUpdateResponses[keyof ApiV1TracksUpdateResponses];
@@ -244,25 +238,41 @@ export type ApiV1TracksUpdateResponse = ApiV1TracksUpdateResponses[keyof ApiV1Tr
 export type ApiV1TracksTasksListData = {
     body?: never;
     path: {
-        id: string;
+        track_pk: string;
     };
     query?: never;
-    url: '/api/v1/tracks/{id}/tasks/';
+    url: '/api/v1/tracks/{track_pk}/tasks/';
 };
 
 export type ApiV1TracksTasksListResponses = {
-    200: Array<Task>;
+    200: Array<CreateTask>;
 };
 
 export type ApiV1TracksTasksListResponse = ApiV1TracksTasksListResponses[keyof ApiV1TracksTasksListResponses];
+
+export type ApiV1TracksTasksCreateData = {
+    body: CreateTaskWritable;
+    path: {
+        track_pk: string;
+    };
+    query?: never;
+    url: '/api/v1/tracks/{track_pk}/tasks/';
+};
+
+export type ApiV1TracksTasksCreateResponses = {
+    201: CreateTask;
+};
+
+export type ApiV1TracksTasksCreateResponse = ApiV1TracksTasksCreateResponses[keyof ApiV1TracksTasksCreateResponses];
 
 export type ApiV1TracksTasksDestroyData = {
     body?: never;
     path: {
         id: string;
+        track_pk: string;
     };
     query?: never;
-    url: '/api/v1/tracks/{id}/tasks/{id}/';
+    url: '/api/v1/tracks/{track_pk}/tasks/{id}/';
 };
 
 export type ApiV1TracksTasksDestroyResponses = {
@@ -278,74 +288,49 @@ export type ApiV1TracksTasksRetrieveData = {
     body?: never;
     path: {
         id: string;
+        track_pk: string;
     };
     query?: never;
-    url: '/api/v1/tracks/{id}/tasks/{id}/';
+    url: '/api/v1/tracks/{track_pk}/tasks/{id}/';
 };
 
 export type ApiV1TracksTasksRetrieveResponses = {
-    200: Task;
+    200: CreateTask;
 };
 
 export type ApiV1TracksTasksRetrieveResponse = ApiV1TracksTasksRetrieveResponses[keyof ApiV1TracksTasksRetrieveResponses];
 
 export type ApiV1TracksTasksPartialUpdateData = {
-    body?: PatchedTaskWritable;
+    body?: PatchedCreateTaskWritable;
     path: {
         id: string;
+        track_pk: string;
     };
     query?: never;
-    url: '/api/v1/tracks/{id}/tasks/{id}/';
+    url: '/api/v1/tracks/{track_pk}/tasks/{id}/';
 };
 
 export type ApiV1TracksTasksPartialUpdateResponses = {
-    200: Task;
+    200: CreateTask;
 };
 
 export type ApiV1TracksTasksPartialUpdateResponse = ApiV1TracksTasksPartialUpdateResponses[keyof ApiV1TracksTasksPartialUpdateResponses];
 
 export type ApiV1TracksTasksUpdateData = {
-    body: TaskWritable;
-    path: {
-        id: string;
-    };
-    query?: never;
-    url: '/api/v1/tracks/{id}/tasks/{id}/';
-};
-
-export type ApiV1TracksTasksUpdateResponses = {
-    200: Task;
-};
-
-export type ApiV1TracksTasksUpdateResponse = ApiV1TracksTasksUpdateResponses[keyof ApiV1TracksTasksUpdateResponses];
-
-export type ApiV1TracksTasksCreateCreateData = {
     body: CreateTaskWritable;
     path: {
         id: string;
+        track_pk: string;
     };
     query?: never;
-    url: '/api/v1/tracks/{id}/tasks/create/';
+    url: '/api/v1/tracks/{track_pk}/tasks/{id}/';
 };
 
-export type ApiV1TracksTasksCreateCreateResponses = {
-    201: CreateTask;
+export type ApiV1TracksTasksUpdateResponses = {
+    200: CreateTask;
 };
 
-export type ApiV1TracksTasksCreateCreateResponse = ApiV1TracksTasksCreateCreateResponses[keyof ApiV1TracksTasksCreateCreateResponses];
-
-export type ApiV1TracksCreateCreateData = {
-    body: CreateTrackWritable;
-    path?: never;
-    query?: never;
-    url: '/api/v1/tracks/create/';
-};
-
-export type ApiV1TracksCreateCreateResponses = {
-    201: CreateTrack;
-};
-
-export type ApiV1TracksCreateCreateResponse = ApiV1TracksCreateCreateResponses[keyof ApiV1TracksCreateCreateResponses];
+export type ApiV1TracksTasksUpdateResponse = ApiV1TracksTasksUpdateResponses[keyof ApiV1TracksTasksUpdateResponses];
 
 export type UsersCurrentUserDestroyData = {
     body?: never;

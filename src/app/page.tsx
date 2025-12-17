@@ -7,7 +7,7 @@ import TrackSlot from "@/components/molecules/track-slot";
 import { useAuth } from "@/components/auth-context";
 import IxUserProfile from "@/components/icons/ix-user-profile";
 import IconParkOutlineAdd from "@/components/icons/icon-park-outline-add";
-import PajamasHamburger from "@/components/icons/pajamas-hamburger";
+import LineMdHome from "@/components/icons/home";
 import { useQuery } from "@tanstack/react-query";
 import { apiV1TracksListOptions } from "@/services/openapi-ts/@tanstack/react-query.gen";
 import { LineMdLoadingLoop } from "@/components/icons/loading-loop";
@@ -21,34 +21,32 @@ export default function Home() {
 	const { data, isFetching, error } = useQuery({
 		...apiV1TracksListOptions({ headers: authHeaders }),
 	});
-	console.log(error?.name);
+	console.log(error);
 
 	return (
-		<div className="bg-gray-200 h-full flex flex-col gap-6">
-			<div>
-				<div className="bg-blue-900 flex flex-col gap-6 pt-10 h-60 text-gray-100 rounded-br-[170px] p-4 max-w-full">
-					<div className="flex flex-row gap-6">
-						<div className="w-full flex flex-row justify-between">
-							<Link href={"/"}>
-								<PajamasHamburger color="#fff" size={40} />
-							</Link>
-							<div className="mr-5">
-								{isAuthenticated ? (
+		<div className="bg-gray-200 h-screen flex flex-col gap-6">
+			<div className="bg-blue-900 flex flex-col gap-6 lg:px-50 pt-10 h-60 text-gray-100 rounded-br-[170px] p-4 max-w-full">
+				<div className="flex flex-row gap-6">
+					<div className="w-full flex flex-row justify-between">
+						<Link href={"/"}>
+							<LineMdHome color="#fff" size={40} />
+						</Link>
+						<div className="mr-5">
+							{isAuthenticated ? (
+								<IxUserProfile color="#fff" size={40} />
+							) : (
+								<Link href={"/login"}>
 									<IxUserProfile color="#fff" size={40} />
-								) : (
-									<Link href={"/login"}>
-										<IxUserProfile color="#fff" size={40} />
-									</Link>
-								)}
-							</div>
+								</Link>
+							)}
 						</div>
 					</div>
-					<div className="mt-5">
-						<h1 className="text-3xl font-semibold">My Todo</h1>
-					</div>
+				</div>
+				<div className="mt-5">
+					<h1 className="text-3xl font-semibold">My Todo</h1>
 				</div>
 			</div>
-			<div className="mt-3 p-4">
+			<div className="mt-3 lg:px-50 p-4">
 				<h2 className="text-2xl font-semibold">Tracks</h2>
 				<button
 					className="w-full"

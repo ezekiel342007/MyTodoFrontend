@@ -2,7 +2,7 @@
 
 import type { Client, Options as Options2, TDataShape } from './client';
 import { client } from './client.gen';
-import type { ApiSchemaRetrieveData, ApiSchemaRetrieveResponses, ApiV1TracksCreateCreateData, ApiV1TracksCreateCreateResponses, ApiV1TracksDestroyData, ApiV1TracksDestroyResponses, ApiV1TracksListData, ApiV1TracksListResponses, ApiV1TracksPartialUpdateData, ApiV1TracksPartialUpdateResponses, ApiV1TracksRetrieveData, ApiV1TracksRetrieveResponses, ApiV1TracksTasksCreateCreateData, ApiV1TracksTasksCreateCreateResponses, ApiV1TracksTasksDestroyData, ApiV1TracksTasksDestroyResponses, ApiV1TracksTasksListData, ApiV1TracksTasksListResponses, ApiV1TracksTasksPartialUpdateData, ApiV1TracksTasksPartialUpdateResponses, ApiV1TracksTasksRetrieveData, ApiV1TracksTasksRetrieveResponses, ApiV1TracksTasksUpdateData, ApiV1TracksTasksUpdateResponses, ApiV1TracksUpdateData, ApiV1TracksUpdateResponses, UsersCurrentUserDestroyData, UsersCurrentUserDestroyResponses, UsersCurrentUserPartialUpdateData, UsersCurrentUserPartialUpdateResponses, UsersCurrentUserRetrieveData, UsersCurrentUserRetrieveResponses, UsersCurrentUserUpdateData, UsersCurrentUserUpdateResponses, UsersRegisterCreateData, UsersRegisterCreateResponses, UsersTokenCreateData, UsersTokenCreateResponses, UsersTokenRefreshCreateData, UsersTokenRefreshCreateResponses } from './types.gen';
+import type { ApiSchemaRetrieveData, ApiSchemaRetrieveResponses, ApiV1TracksCreateData, ApiV1TracksCreateResponses, ApiV1TracksDestroyData, ApiV1TracksDestroyResponses, ApiV1TracksListData, ApiV1TracksListResponses, ApiV1TracksPartialUpdateData, ApiV1TracksPartialUpdateResponses, ApiV1TracksRetrieveData, ApiV1TracksRetrieveResponses, ApiV1TracksTasksCreateData, ApiV1TracksTasksCreateResponses, ApiV1TracksTasksDestroyData, ApiV1TracksTasksDestroyResponses, ApiV1TracksTasksListData, ApiV1TracksTasksListResponses, ApiV1TracksTasksPartialUpdateData, ApiV1TracksTasksPartialUpdateResponses, ApiV1TracksTasksRetrieveData, ApiV1TracksTasksRetrieveResponses, ApiV1TracksTasksUpdateData, ApiV1TracksTasksUpdateResponses, ApiV1TracksUpdateData, ApiV1TracksUpdateResponses, UsersCurrentUserDestroyData, UsersCurrentUserDestroyResponses, UsersCurrentUserPartialUpdateData, UsersCurrentUserPartialUpdateResponses, UsersCurrentUserRetrieveData, UsersCurrentUserRetrieveResponses, UsersCurrentUserUpdateData, UsersCurrentUserUpdateResponses, UsersRegisterCreateData, UsersRegisterCreateResponses, UsersTokenCreateData, UsersTokenCreateResponses, UsersTokenRefreshCreateData, UsersTokenRefreshCreateResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean> = Options2<TData, ThrowOnError> & {
     /**
@@ -34,6 +34,16 @@ export const apiV1TracksList = <ThrowOnError extends boolean = false>(options?: 
     security: [{ scheme: 'bearer', type: 'http' }],
     url: '/api/v1/tracks/',
     ...options
+});
+
+export const apiV1TracksCreate = <ThrowOnError extends boolean = false>(options: Options<ApiV1TracksCreateData, ThrowOnError>) => (options.client ?? client).post<ApiV1TracksCreateResponses, unknown, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/api/v1/tracks/',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
 });
 
 export const apiV1TracksDestroy = <ThrowOnError extends boolean = false>(options: Options<ApiV1TracksDestroyData, ThrowOnError>) => (options.client ?? client).delete<ApiV1TracksDestroyResponses, unknown, ThrowOnError>({
@@ -70,25 +80,35 @@ export const apiV1TracksUpdate = <ThrowOnError extends boolean = false>(options:
 
 export const apiV1TracksTasksList = <ThrowOnError extends boolean = false>(options: Options<ApiV1TracksTasksListData, ThrowOnError>) => (options.client ?? client).get<ApiV1TracksTasksListResponses, unknown, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/tracks/{id}/tasks/',
+    url: '/api/v1/tracks/{track_pk}/tasks/',
     ...options
+});
+
+export const apiV1TracksTasksCreate = <ThrowOnError extends boolean = false>(options: Options<ApiV1TracksTasksCreateData, ThrowOnError>) => (options.client ?? client).post<ApiV1TracksTasksCreateResponses, unknown, ThrowOnError>({
+    security: [{ scheme: 'bearer', type: 'http' }],
+    url: '/api/v1/tracks/{track_pk}/tasks/',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
 });
 
 export const apiV1TracksTasksDestroy = <ThrowOnError extends boolean = false>(options: Options<ApiV1TracksTasksDestroyData, ThrowOnError>) => (options.client ?? client).delete<ApiV1TracksTasksDestroyResponses, unknown, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/tracks/{id}/tasks/{id}/',
+    url: '/api/v1/tracks/{track_pk}/tasks/{id}/',
     ...options
 });
 
 export const apiV1TracksTasksRetrieve = <ThrowOnError extends boolean = false>(options: Options<ApiV1TracksTasksRetrieveData, ThrowOnError>) => (options.client ?? client).get<ApiV1TracksTasksRetrieveResponses, unknown, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/tracks/{id}/tasks/{id}/',
+    url: '/api/v1/tracks/{track_pk}/tasks/{id}/',
     ...options
 });
 
 export const apiV1TracksTasksPartialUpdate = <ThrowOnError extends boolean = false>(options: Options<ApiV1TracksTasksPartialUpdateData, ThrowOnError>) => (options.client ?? client).patch<ApiV1TracksTasksPartialUpdateResponses, unknown, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/tracks/{id}/tasks/{id}/',
+    url: '/api/v1/tracks/{track_pk}/tasks/{id}/',
     ...options,
     headers: {
         'Content-Type': 'application/json',
@@ -98,27 +118,7 @@ export const apiV1TracksTasksPartialUpdate = <ThrowOnError extends boolean = fal
 
 export const apiV1TracksTasksUpdate = <ThrowOnError extends boolean = false>(options: Options<ApiV1TracksTasksUpdateData, ThrowOnError>) => (options.client ?? client).put<ApiV1TracksTasksUpdateResponses, unknown, ThrowOnError>({
     security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/tracks/{id}/tasks/{id}/',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-export const apiV1TracksTasksCreateCreate = <ThrowOnError extends boolean = false>(options: Options<ApiV1TracksTasksCreateCreateData, ThrowOnError>) => (options.client ?? client).post<ApiV1TracksTasksCreateCreateResponses, unknown, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/tracks/{id}/tasks/create/',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-export const apiV1TracksCreateCreate = <ThrowOnError extends boolean = false>(options: Options<ApiV1TracksCreateCreateData, ThrowOnError>) => (options.client ?? client).post<ApiV1TracksCreateCreateResponses, unknown, ThrowOnError>({
-    security: [{ scheme: 'bearer', type: 'http' }],
-    url: '/api/v1/tracks/create/',
+    url: '/api/v1/tracks/{track_pk}/tasks/{id}/',
     ...options,
     headers: {
         'Content-Type': 'application/json',

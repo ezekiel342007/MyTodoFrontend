@@ -5,7 +5,7 @@ import { useParams } from "next/navigation";
 import TodoSlot from "@/components/atoms/todo-slot";
 import { useAuth } from "@/components/auth-context";
 import IxUserProfile from "@/components/icons/ix-user-profile";
-import PajamasHamburger from "@/components/icons/pajamas-hamburger";
+import LineMdHome from "@/components/icons/home";
 import { useQuery } from "@tanstack/react-query";
 import { apiV1TracksTasksListOptions } from "@/services/openapi-ts/@tanstack/react-query.gen";
 import { LineMdLoadingLoop } from "@/components/icons/loading-loop";
@@ -21,16 +21,16 @@ export default function Page() {
 	const { data, isFetching } = useQuery({
 		...apiV1TracksTasksListOptions({
 			headers: authHeaders,
-			path: { id: trackId as string },
+			path: { track_pk: trackId as string },
 		}),
 	});
 
 	return (
 		<div className="bg-gray-200 h-screen">
-			<div className="bg-blue-900 flex flex-col gap-6 pt-10 h-60 text-gray-100 rounded-br-[170px] p-4 max-w-full">
+			<div className="bg-blue-900  lg:px-50 flex flex-col gap-6 pt-10 h-60 text-gray-100 rounded-br-[170px] p-4 max-w-full">
 				<div className="w-full flex flex-row justify-between">
 					<Link href={"/"}>
-						<PajamasHamburger color="#fff" size={40} />
+						<LineMdHome color="#fff" size={40} />
 					</Link>
 					<div className="mr-5">
 						{isAuthenticated ? (
@@ -47,7 +47,7 @@ export default function Page() {
 					<p>1 of 6 items</p>
 				</div>
 			</div>
-			<div className="mt-5 p-4">
+			<div className="mt-5 lg:px-50 p-4">
 				<Link href={`${trackId}/new_task/`}>
 					<TodoSlot
 						id=""
@@ -61,7 +61,9 @@ export default function Page() {
 					/>
 				</Link>
 				{isFetching ? (
-					<LineMdLoadingLoop size={72} />
+					<div className="w-screen flex flex-row justify-center items-center h-screen scroll-auto">
+						<LineMdLoadingLoop size={72} />
+					</div>
 				) : (
 					data?.map((element) => {
 						return (
@@ -74,7 +76,7 @@ export default function Page() {
 								title={element.title}
 								date={element.date}
 								category={element.category}
-								trackId={element.track}
+								trackId={trackId as string}
 							/>
 						);
 					})
